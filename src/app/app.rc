@@ -1,0 +1,31 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP ICON "..\\..\\out\\app.ico"
+IDR_GEIST_REGULAR RCDATA "..\\..\\assets\\Geist-Regular.ttf"
+IDR_GEIST_MEDIUM RCDATA "..\\..\\assets\\Geist-Medium.ttf"
+IDR_GEIST_SEMIBOLD RCDATA "..\\..\\assets\\Geist-SemiBold.ttf"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 0,1,0,0
+PRODUCTVERSION 0,1,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041904B0"
+        BEGIN
+            VALUE "FileDescription", "Вход по плате"
+            VALUE "FileVersion", "0.1.0"
+            VALUE "ProductName", "PicoLogon"
+            VALUE "ProductVersion", "0.1.0"
+            VALUE "OriginalFilename", "PicoLogon.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0419, 1200
+    END
+END

@@ -1,0 +1,5 @@
+#pragma once
+#define IDI_APP 1
+#define IDR_GEIST_REGULAR 101
+#define IDR_GEIST_MEDIUM 102
+#define IDR_GEIST_SEMIBOLD 103

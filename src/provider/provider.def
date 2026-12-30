@@ -1,0 +1,4 @@
+LIBRARY PicoLogonProvider
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE
