@@ -42,7 +42,17 @@ $link.TargetPath = $exe
 $link.WorkingDirectory = $to
 $link.Save()
 
-if ($agent) { Start-Process $exe '--start-agent' -Wait }
+if ($agent) {
+    # PS 5.1: Start-Process -Wait ждёт и дочерние процессы. Агент из --start-agent не завершается.
+    Start-Process $exe '--start-agent'
+    $up = $false
+    for ($i = 0; $i -lt 25; $i++) {
+        $up = [bool](Get-CimInstance Win32_Process -Filter "Name='PicoLogon.exe'" | Where-Object CommandLine -like '*--agent*')
+        if ($up) { break }
+        Start-Sleep -Milliseconds 200
+    }
+    if (-not $up) { throw 'Агент не запустился.' }
+}
 
 if ($AppOnly) {
     Write-Output 'Окно «Вход по плате» стоит. Экран входа не тронут.'
